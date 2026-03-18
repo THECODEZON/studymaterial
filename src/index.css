@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy-950: #05071A;
+    --navy-900: #080C2A;
+    --navy-800: #0D1240;
+    --violet: #7C3AED;
+    --violet-light: #A78BFA;
+    --amber: #FBBF24;
+    --glass-bg: rgba(13, 18, 64, 0.6);
+    --glass-border: rgba(139, 92, 246, 0.18);
+  }
+
+  html.light {
+    --navy-950: #F0F4FF;
+    --navy-900: #E8EEFF;
+    --navy-800: #DDE5FF;
+    --glass-bg: rgba(255,255,255,0.7);
+    --glass-border: rgba(109, 40, 217, 0.15);
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: var(--navy-950);
+    color: #E2E8F0;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  html.light body { 
+    color: #1E1B4B; 
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(124,58,237,0.4); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(124,58,237,0.7); }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+
+  .glass-solid {
+    background: rgba(8, 12, 42, 0.92);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+  }
+
+  html.light .glass-solid { 
+    background: rgba(255,255,255,0.95); 
+  }
+
+  .btn-glow {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #7C3AED, #6D28D9);
+    color: white;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 20px rgba(124,58,237,0.4), 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 0 35px rgba(124,58,237,0.65), 0 6px 20px rgba(0,0,0,0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-glow::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: rgba(255,255,255,0.15);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+  }
+
+  .btn-glow:hover::after { 
+    left: 120%; 
+  }
+
+  .nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease, transform 0.15s;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .nav-item:hover { 
+    background: rgba(124,58,237,0.15);
+    transform: translateX(2px); 
+  }
+
+  .nav-item.active { 
+    background: rgba(124,58,237,0.25);
+    color: #A78BFA;
+  }
+
+  .nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 20%; height: 60%;
+    width: 3px;
+    background: linear-gradient(180deg, #A78BFA, #7C3AED);
+    border-radius: 0 3px 3px 0;
+  }
+
+  .section { 
+    display: none; 
+    animation: fade-in 0.35s ease; 
+  }
+
+  .section.active { 
+    display: block; 
+  }
+
+  /* Additional utility classes */
+  .animate-mesh-shift {
+    animation: mesh-shift 20s ease-in-out infinite alternate;
+  }
+
+  .top-navbar {
+    z-index: 50;
+  }
+
+  .main-content {
+    z-index: 10;
+  }
+
+  .notif-badge {
+    position: absolute;
+    top: -4px; 
+    right: -4px;
+    width: 16px; 
+    height: 16px;
+    background: #EF4444;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+  }
+
+  .tooltip {
+    position: absolute;
+    left: 110%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1E1B4B;
+    color: #E2E8F0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 100;
+  }
+
+  .nav-item:hover .tooltip { 
+    opacity: 1; 
+  }
+
+  .sidebar-label { 
+    transition: opacity 0.2s, width 0.2s; 
+    white-space: nowrap; 
+    overflow: hidden; 
+  }
+
+  .sidebar.collapsed .sidebar-label { 
+    opacity: 0; 
+    width: 0; 
+  }
+}

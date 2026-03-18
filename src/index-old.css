@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy-950: #05071A;
+    --navy-900: #080C2A;
+    --navy-800: #0D1240;
+    --violet: #7C3AED;
+    --violet-light: #A78BFA;
+    --amber: #FBBF24;
+    --glass-bg: rgba(13, 18, 64, 0.6);
+    --glass-border: rgba(139, 92, 246, 0.18);
+    --grain-url: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  html.light {
+    --navy-950: #F0F4FF;
+    --navy-900: #E8EEFF;
+    --navy-800: #DDE5FF;
+    --glass-bg: rgba(255,255,255,0.7);
+    --glass-border: rgba(109, 40, 217, 0.15);
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: var(--navy-950);
+    color: #E2E8F0;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  html.light body { 
+    color: #1E1B4B; 
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: var(--grain-url);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(124,58,237,0.4); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(124,58,237,0.7); }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+
+  .glass-solid {
+    background: rgba(8, 12, 42, 0.92);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+  }
+
+  html.light .glass-solid { 
+    background: rgba(255,255,255,0.95); 
+  }
+
+  .btn-glow {
+    @apply relative overflow-hidden bg-gradient-to-r from-violet-600 to-violet-700 text-white font-semibold transition-all;
+    box-shadow: 0 0 20px rgba(124,58,237,0.4), 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 0 35px rgba(124,58,237,0.65), 0 6px 20px rgba(0,0,0,0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-glow::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: rgba(255,255,255,0.15);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+  }
+
+  .btn-glow:hover::after { 
+    left: 120%; 
+  }
+
+  .nav-item {
+    @apply relative flex items-center gap-2.5 p-2.5 rounded-xl cursor-pointer transition-all duration-200 text-sm font-medium;
+  }
+
+  .nav-item:hover { 
+    @apply bg-violet-700/15;
+    transform: translateX(2px); 
+  }
+
+  .nav-item.active { 
+    @apply bg-violet-700/25 text-violet-300;
+  }
+
+  .nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 20%; height: 60%;
+    width: 3px;
+    background: linear-gradient(180deg, #A78BFA, #7C3AED);
+    border-radius: 0 3px 3px 0;
+  }
+
+  .tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+  }
+
+  .flip-card { 
+    perspective: 1000px; 
+    cursor: pointer; 
+  }
+
+  .flip-card-inner { 
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); 
+    transform-style: preserve-3d; 
+    position: relative; 
+  }
+
+  .flip-card.flipped .flip-card-inner { 
+    transform: rotateY(180deg); 
+  }
+
+  .flip-card-front, .flip-card-back { 
+    backface-visibility: hidden; 
+    -webkit-backface-visibility: hidden; 
+  }
+
+  .flip-card-back { 
+    transform: rotateY(180deg); 
+    position: absolute; 
+    inset: 0; 
+  }
+
+  .quiz-option {
+    @apply transition-all duration-200 cursor-pointer;
+  }
+
+  .quiz-option:hover { 
+    transform: translateX(4px); 
+    border-color: rgba(139,92,246,0.6) !important; 
+  }
+
+  .quiz-option.correct { 
+    border-color: #34D399 !important; 
+    background: rgba(52,211,153,0.1) !important; 
+  }
+
+  .quiz-option.wrong { 
+    border-color: #F87171 !important; 
+    background: rgba(248,113,113,0.1) !important; 
+  }
+
+  .subject-pill {
+    @apply cursor-pointer transition-all duration-150 select-none;
+  }
+
+  .subject-pill:active { 
+    transform: scale(1.05); 
+    box-shadow: 0 8px 24px rgba(124,58,237,0.4); 
+  }
+
+  .mindmap-node {
+    @apply absolute glass border border-violet-700/30 backdrop-blur-sm rounded-xl p-2 text-xs cursor-move select-none transition-all duration-200;
+    white-space: nowrap;
+  }
+
+  .mindmap-node:hover { 
+    @apply border-violet-500/60;
+    box-shadow: 0 0 15px rgba(139,92,246,0.3); 
+  }
+
+  .mindmap-node.center { 
+    background: linear-gradient(135deg, rgba(124,58,237,0.4), rgba(109,40,217,0.3)); 
+    @apply font-semibold text-sm; 
+  }
+
+  .ai-sparkle { 
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='18' font-size='18'%3E✦%3C/text%3E%3C/svg%3E") 12 12, auto; 
+  }
+
+  .streak-flame {
+    @apply inline-block cursor-pointer transition-all duration-300;
+    animation: flame 0.6s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+  }
+
+  .xp-bar-fill {
+    @apply h-full bg-gradient-to-r from-violet-600 to-violet-400 to-amber-400 rounded-full transition-all duration-700;
+  }
+
+  .toast {
+    @apply fixed bottom-6 right-6 z-[10000] glass border rounded-xl px-4 py-3 text-sm max-w-xs shadow-2xl;
+    animation: slide-in-right 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .section { 
+    display: none; 
+    animation: fade-in 0.35s ease; 
+  }
+
+  .section.active { 
+    display: block; 
+  }
+
+  html.light .glass { 
+    background: rgba(255,255,255,0.65); 
+    border-color: rgba(109,40,217,0.12); 
+  }
+
+  html.light .nav-item:hover { 
+    @apply bg-violet-700/10; 
+  }
+
+  html.light .nav-item.active { 
+    @apply bg-violet-700/15; 
+  }
+}
